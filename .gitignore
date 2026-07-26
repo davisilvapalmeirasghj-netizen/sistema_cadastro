@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+data/
+node_modules/
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.dump
+*.bak
+database/local/
+database/*_local.sql
+.DS_Store
+npm-debug.log*

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ERP Cadastro</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <main id="login-view" class="login-shell">
+      <section class="login-panel" aria-labelledby="login-title">
+        <p class="eyebrow">Sistema ERP</p>
+        <h1 id="login-title">Acesso Administrativo</h1>
+        <form id="login-form" class="stack">
+          <label>
+            Email
+            <input id="login-email" name="email" type="email" autocomplete="username" required>
+          </label>
+          <label>
+            Senha
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="8">
+          </label>
+          <button class="primary-button" type="submit">Entrar</button>
+          <p id="login-error" class="form-error" role="alert"></p>
+        </form>
+      </section>
+    </main>
+
+    <div id="app-view" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <span class="brand-mark">ERP</span>
+          <div>
+            <strong>Cadastro</strong>
+            <small id="user-label"></small>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="Modulos">
+          <button class="nav-item active" type="button" data-view="dashboard">Painel</button>
+          <button class="nav-item" type="button" data-view="customers">Clientes</button>
+          <button class="nav-item" type="button" data-view="suppliers">Fornecedores</button>
+          <button class="nav-item" type="button" data-view="products">Produtos</button>
+          <button class="nav-item" type="button" data-view="orders">Pedidos</button>
+        </nav>
+        <button id="logout-button" class="ghost-button" type="button">Sair</button>
+      </aside>
+
+      <main class="content-shell">
+        <section id="dashboard-section" class="view-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Operacao</p>
+              <h2>Painel</h2>
+            </div>
+            <button id="refresh-dashboard" class="secondary-button" type="button">Atualizar</button>
+          </div>
+          <div id="metrics-grid" class="metrics-grid"></div>
+          <div class="table-panel">
+            <div class="table-heading">
+              <h3>Alertas de estoque</h3>
+            </div>
+            <div id="stock-alerts" class="compact-list"></div>
+          </div>
+        </section>
+
+        <section id="customers-section" class="view-section hidden">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Comercial</p>
+              <h2>Clientes</h2>
+            </div>
+            <div class="toolbar">
+              <input id="customers-search" class="search-input" type="search" placeholder="Buscar cliente">
+              <button class="secondary-button" type="button" data-action="reload-customers">Buscar</button>
+            </div>
+          </div>
+          <div class="work-grid">
+            <form id="customers-form" class="form-panel"></form>
+            <div class="table-panel">
+              <div class="table-heading">
+                <h3>Registros</h3>
+                <button class="ghost-button" type="button" data-action="new-customers">Novo</button>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Codigo</th>
+                      <th>Razao social</th>
+                      <th>Documento</th>
+                      <th>Status</th>
+                      <th>Acoes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customers-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="suppliers-section" class="view-section hidden">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Compras</p>
+              <h2>Fornecedores</h2>
+            </div>
+            <div class="toolbar">
+              <input id="suppliers-search" class="search-input" type="search" placeholder="Buscar fornecedor">
+              <button class="secondary-button" type="button" data-action="reload-suppliers">Buscar</button>
+            </div>
+          </div>
+          <div class="work-grid">
+            <form id="suppliers-form" class="form-panel"></form>
+            <div class="table-panel">
+              <div class="table-heading">
+                <h3>Registros</h3>
+                <button class="ghost-button" type="button" data-action="new-suppliers">Novo</button>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Codigo</th>
+                      <th>Razao social</th>
+                      <th>Documento</th>
+                      <th>Categoria</th>
+                      <th>Acoes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="suppliers-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="products-section" class="view-section hidden">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Estoque</p>
+              <h2>Produtos</h2>
+            </div>
+            <div class="toolbar">
+              <input id="products-search" class="search-input" type="search" placeholder="Buscar produto">
+              <button class="secondary-button" type="button" data-action="reload-products">Buscar</button>
+            </div>
+          </div>
+          <div class="work-grid">
+            <form id="products-form" class="form-panel"></form>
+            <div class="table-panel">
+              <div class="table-heading">
+                <h3>Registros</h3>
+                <button class="ghost-button" type="button" data-action="new-products">Novo</button>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th>Nome</th>
+                      <th>Preco</th>
+                      <th>Estoque</th>
+                      <th>Acoes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="products-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="orders-section" class="view-section hidden">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Vendas</p>
+              <h2>Pedidos</h2>
+            </div>
+            <button id="reload-orders" class="secondary-button" type="button">Atualizar</button>
+          </div>
+          <div class="work-grid orders-grid">
+            <form id="orders-form" class="form-panel">
+              <h3>Novo pedido</h3>
+              <label>
+                Cliente
+                <select id="order-customer" required></select>
+              </label>
+              <div id="order-items" class="order-items"></div>
+              <button id="add-order-item" class="ghost-button" type="button">Adicionar item</button>
+              <label>
+                Observacoes
+                <textarea id="order-notes" maxlength="500" rows="3"></textarea>
+              </label>
+              <button class="primary-button" type="submit">Confirmar pedido</button>
+              <p id="orders-error" class="form-error" role="alert"></p>
+            </form>
+            <div class="table-panel">
+              <div class="table-heading">
+                <h3>Pedidos emitidos</h3>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Numero</th>
+                      <th>Cliente</th>
+                      <th>Status</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </body>
+</html>
