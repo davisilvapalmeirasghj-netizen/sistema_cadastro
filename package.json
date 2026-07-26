@@ -1,0 +1,18 @@
+{
+  "name": "sistema-cadastro-erp",
+  "version": "1.0.0",
+  "description": "MVP ERP com backend Node.js, frontend web e banco SQLite.",
+  "main": "backend/src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev": "node --watch backend/src/server.js",
+    "db:validate": "node backend/src/scripts/validateDatabase.js",
+    "db:seed-demo": "node backend/src/scripts/seedDemoData.js",
+    "security:scan": "node backend/src/scripts/securityScan.js",
+    "check": "node --check backend/src/server.js && node --check backend/src/config/env.js && node --check backend/src/config/database.js && node --check backend/src/controllers/authController.js && node --check backend/src/controllers/entityController.js && node --check backend/src/controllers/salesOrderController.js && node --check backend/src/controllers/dashboardController.js && node --check backend/src/middleware/auth.js && node --check backend/src/routes/api.js && node --check backend/src/scripts/securityScan.js && node --check backend/src/scripts/seedDemoData.js && node --check backend/src/scripts/validateDatabase.js && node --check backend/src/services/authService.js && node --check backend/src/services/entityService.js && node --check backend/src/services/salesOrderService.js && node --check backend/src/utils/http.js && node --check backend/src/utils/security.js && node --check backend/src/utils/validation.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
